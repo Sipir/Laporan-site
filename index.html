@@ -136,7 +136,7 @@ const get=(t,r)=>S.reports.find(x=>x.tgl===t&&x.role===r);
 $("lbtn").onclick=async()=>{
   $("lmsg").textContent="Masuk…";
   const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
-  $("lmsg").textContent=error?"Email atau kata sandi salah.":"";
+  $("lmsg").textContent=error?"Gagal: "+error.message:"";
 };
 $("out").onclick=()=>sb.auth.signOut();
 sb.auth.onAuthStateChange((_e,s)=>{
